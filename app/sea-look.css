@@ -1,0 +1,372 @@
+/*
+ * The look of Sticker Swap: a children's sea album. Every colour is a name from
+ * `tokens.css`, or a mix of two of them.
+ */
+
+/* ---- The twelve friends -------------------------------------------------- */
+
+.sticker {
+  /* Paper and ink are the same by day and by night: a sticker stays white. */
+  --paper: var(--sidebar);
+  --ink: var(--sidebar-foreground);
+  --edge: var(--ink);
+  --coat: var(--chart-1);
+  --coat-2: color-mix(in oklab, var(--coat), var(--ink) 22%);
+  --belly: color-mix(in oklab, var(--coat), var(--paper) 78%);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sticker[data-friend="crab"] { --coat: var(--chart-1); }
+.sticker[data-friend="octopus"] { --coat: var(--chart-4); --coat-2: color-mix(in oklab, var(--chart-4), var(--paper) 45%); }
+.sticker[data-friend="whale"] { --coat: var(--chart-3); }
+.sticker[data-friend="seahorse"] { --coat: color-mix(in oklab, var(--chart-2), var(--chart-3) 45%); --coat-2: var(--sidebar-accent); }
+.sticker[data-friend="turtle"] { --coat: color-mix(in oklab, var(--chart-2), var(--sidebar-accent) 45%); --coat-2: var(--chart-2); --belly: var(--sidebar-accent); }
+.sticker[data-friend="puffer"] { --coat: var(--sidebar-accent); --coat-2: var(--sidebar-primary); --belly: var(--paper); }
+.sticker[data-friend="jellyfish"] { --coat: color-mix(in oklab, var(--chart-5), var(--paper) 52%); --coat-2: color-mix(in oklab, var(--chart-4), var(--paper) 55%); }
+.sticker[data-friend="starfish"] { --coat: var(--chart-5); --coat-2: color-mix(in oklab, var(--chart-5), var(--paper) 62%); }
+.sticker[data-friend="shrimp"] { --coat: color-mix(in oklab, var(--chart-1), var(--paper) 48%); --coat-2: var(--chart-1); }
+.sticker[data-friend="ray"] { --coat: color-mix(in oklab, var(--chart-3), var(--ink) 52%); }
+.sticker[data-friend="seal"] { --coat: color-mix(in oklab, var(--ink), var(--paper) 62%); --coat-2: color-mix(in oklab, var(--ink), var(--paper) 48%); --belly: color-mix(in oklab, var(--ink), var(--paper) 90%); }
+.sticker[data-friend="clownfish"] { --coat: var(--sidebar-primary); --coat-2: color-mix(in oklab, var(--sidebar-primary), var(--sidebar-accent) 45%); --belly: var(--paper); }
+
+.friend path,
+.friend circle,
+.friend ellipse {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.friend .f-coat { fill: var(--coat); }
+.friend .f-spikes { fill: var(--coat); stroke-width: 3.4; }
+.friend .f-dark { fill: var(--coat-2); }
+.friend .f-pale { fill: var(--belly); }
+.friend .f-tile { fill: color-mix(in oklab, var(--coat-2), var(--paper) 35%); stroke-width: 3; }
+.friend .f-eyeball { fill: var(--paper); stroke-width: 4; }
+.friend .f-thin { stroke-width: 3.2; }
+.friend .f-hair { stroke-width: 2.2; }
+.friend .f-feeler { stroke-width: 3.4; }
+.friend .f-water { stroke: color-mix(in oklab, var(--chart-3), var(--paper) 35%); stroke-width: 7; }
+.friend .f-gleam { stroke: var(--paper); stroke-width: 5; }
+.friend .f-mouth { fill: var(--edge); stroke-width: 3; }
+.friend .f-lips { fill: color-mix(in oklab, var(--chart-1), var(--paper) 35%); stroke-width: 3.6; }
+.friend .f-ink { fill: var(--edge); stroke: none; }
+.friend .f-shine { fill: var(--paper); stroke: none; }
+.friend .f-mark { fill: var(--coat-2); stroke: none; }
+.friend .f-dot { fill: var(--paper); stroke: none; }
+.friend .f-belly { fill: var(--belly); stroke: none; }
+.friend .f-bare { fill: var(--coat); stroke: none; }
+.friend .f-cheek { fill: color-mix(in oklab, var(--chart-5), var(--paper) 35%); stroke: none; }
+.friend .f-limb-edge { stroke-width: 17; }
+.friend .f-limb { stroke: var(--coat); stroke-width: 8.5; }
+.friend .f-limbs-thin .f-limb-edge { stroke-width: 12; }
+.friend .f-limbs-thin .f-limb { stroke-width: 4; }
+
+.paper { fill: var(--paper); stroke: color-mix(in oklab, var(--ink), var(--paper) 72%); stroke-width: 1.5; }
+.paper-shade { fill: color-mix(in oklab, var(--ink), transparent 82%); }
+.paper-peel { fill: color-mix(in oklab, var(--ink), var(--paper) 86%); stroke: color-mix(in oklab, var(--ink), var(--paper) 60%); stroke-width: 1.5; stroke-linejoin: round; }
+
+/* A missing friend: the same lines, pale, and nothing filled in but the place it stands on. */
+.sticker.is-missing { --edge: color-mix(in oklab, var(--muted-foreground), var(--place) 52%); --paper: var(--place); --coat: var(--place); --coat-2: var(--place); --belly: var(--place); }
+.is-missing .friend .f-mark,
+.is-missing .friend .f-shine,
+.is-missing .friend .f-dot,
+.is-missing .friend .f-belly,
+.is-missing .friend .f-gleam,
+.is-missing .friend .f-cheek { display: none; }
+.is-missing .friend .f-water { stroke: var(--edge); stroke-width: 3.4; }
+.is-missing .friend .f-lips,
+.is-missing .friend .f-tile { fill: var(--place); }
+
+/* ---- The page: sea above, sand below -------------------------------------- */
+
+.sea {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+:where(.sea) :where(p, ul, ol, h1, h2, h3, figure) { margin: 0; }
+:where(.sea) :where(ul, ol) { padding: 0; list-style: none; }
+.sea :is(h1, h2, h3) { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 1.15; }
+.sea h2 { font-size: 1.625rem; }
+.sea h3 { font-size: 1.1875rem; }
+
+.sea-shell {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+}
+
+.sea-shell > * { min-width: 0; }
+
+.sea-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 0.75rem; }
+.sea-head h1 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); }
+.sea-head > p { grid-column: 1 / -1; max-width: 52rem; }
+
+.sea .sea-badge {
+  height: auto;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid var(--foreground);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.9375rem;
+}
+
+/* Three buttons: the main one is orange, a swap is navy, the rest are quiet. */
+.sea [data-slot="button"] {
+  height: auto;
+  min-height: 2.75rem;
+  padding: 0.45rem 1.15rem;
+  border: 2.5px solid var(--foreground);
+  border-radius: var(--radius);
+  background-clip: border-box;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.sea .sea-main { min-height: 3.25rem; padding-inline: 1.6rem; font-family: var(--font-display); font-size: 1.1875rem; box-shadow: var(--shadow); }
+.sea .sea-main:hover { background: color-mix(in oklab, var(--primary), var(--accent) 35%); }
+.sea .sea-main:active { box-shadow: none; }
+.sea .swap-button { background: var(--foreground); color: var(--background); }
+.sea .swap-button:hover { background: color-mix(in oklab, var(--foreground), var(--background) 18%); }
+.sea .sea-quiet { min-height: 2.5rem; border-width: 2px; background: var(--card); color: var(--card-foreground); font-size: 1rem; }
+.sea .sea-quiet:hover { background: var(--accent); color: var(--accent-foreground); }
+
+.sheet {
+  --place: var(--card);
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem 1.4rem;
+  border: 3px solid var(--foreground);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.sheet > * { min-width: 0; }
+.sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+
+/* ---- The album ------------------------------------------------------------ */
+
+.sea-top { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.sea-side { display: grid; align-content: start; gap: 1.25rem; }
+.sea-side > * { min-width: 0; }
+/* Until a wallet is there, its card is what to do next. */
+[data-wallet="away"] .sea-wallet { order: -1; }
+
+.sea-album { display: grid; align-content: start; gap: 0.75rem; container-type: inline-size; }
+.sea-album-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; min-height: 2.25rem; }
+
+.sea-ribbon {
+  padding: 0.25rem 2rem 0.25rem 1rem;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+}
+
+.book {
+  --place: var(--card);
+  display: grid;
+  border: 3px solid var(--foreground);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow);
+}
+.book-page { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem; }
+.book-page + .book-page { border-top: 3px dashed var(--border); }
+
+.place { position: relative; display: grid; align-content: start; justify-items: center; gap: 0.1rem; min-width: 0; border-radius: var(--radius); }
+.place-sticker { position: relative; width: 100%; max-width: 8.5rem; padding: 0.2rem; }
+.place-name { max-width: 100%; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
+.place[data-held="false"] .place-name { color: var(--muted-foreground); font-weight: 400; }
+.place-count {
+  position: absolute;
+  top: -0.1rem;
+  right: -0.1rem;
+  min-width: 2rem;
+  padding: 0.05rem 0.45rem;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius-4xl);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.place-waits { padding: 0 0.6rem; border: 1.5px solid var(--input); border-radius: var(--radius-4xl); font-size: 0.9375rem; line-height: 1.45; }
+
+/* Each held sticker sits a little askew, as a child sticks it. */
+.place[data-held="true"]:nth-child(3n + 1) .sticker { rotate: -2deg; }
+.place[data-held="true"]:nth-child(3n + 2) .sticker { rotate: 1.5deg; }
+.place[data-held="true"]:nth-child(4n + 3) .sticker { rotate: 2.5deg; }
+
+@container (min-width: 34rem) {
+  .book { grid-template-columns: 1fr 1fr; }
+  .book-page { gap: 1rem 0.25rem; padding: 1rem 0.6rem 1.2rem; }
+  .place-name { font-size: 0.9375rem; }
+  .book-page + .book-page { border-top: 0; border-left: 3px solid var(--foreground); }
+}
+
+@container (min-width: 46rem) {
+  .book-page { gap: 1rem 0.9rem; padding: 1.25rem 1.1rem 1.4rem; }
+  .place-name { font-size: inherit; }
+}
+
+/* ---- The pile ------------------------------------------------------------- */
+
+.pile-next { display: grid; align-items: end; gap: 0.5rem; }
+.pile-next[data-large="1"] { grid-template-columns: 2fr repeat(5, minmax(0, 1fr)); }
+.pile-next[data-large="4"] { grid-template-columns: repeat(4, minmax(0, 1.6fr)) repeat(2, minmax(0, 1fr)); }
+.pile-next [data-large="false"] { opacity: 0.75; }
+
+.sea .st-card { border: 0; box-shadow: none; background: var(--muted); }
+.sea .st-card [data-slot="card-title"] h2 { font-size: 1.1875rem; }
+.sea .st-card .st-wallet-balance { font-size: 1.1875rem; }
+[data-wallet="here"] .st-wallet-facts { grid-template-columns: auto 1fr; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 1.75rem; }
+[data-wallet="here"] .st-wallet-facts dd { margin-bottom: 0; }
+
+/* ---- Swaps ---------------------------------------------------------------- */
+
+.sea-below { display: grid; gap: 1.5rem; }
+.sea-below > * { min-width: 0; }
+.board { display: grid; align-content: start; gap: 0.9rem; }
+.board > h3 { margin-top: 0.4rem; }
+.board > .sea-quiet,
+.sheet > .sea-quiet { justify-self: start; }
+.board-swaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 1rem; }
+.board-none { padding: 1.5rem; border: 2.5px dashed var(--foreground); border-radius: var(--radius); }
+
+.swap {
+  --place: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.swap[data-ready="true"] { border-color: var(--foreground); }
+.swap > div:has(> [data-slot="button"]) { align-items: stretch; }
+.swap-who { margin-bottom: auto; }
+.swap-who { color: var(--muted-foreground); font-size: 0.9375rem; }
+
+.pair { --middle: 1.9rem; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 0.6rem; }
+.pair figure { display: grid; justify-items: center; }
+.pair .sticker { max-width: 7rem; }
+.pair figcaption { font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.pair figcaption span { display: block; color: var(--muted-foreground); font-size: 0.9375rem; font-weight: 400; }
+.pair-arrows { width: 1.75rem; height: 1.75rem; margin-top: var(--middle); stroke-width: 2.75; }
+
+.offer { align-self: start; }
+.picker { display: grid; gap: 0.4rem; }
+.picker-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
+.sea .pick { width: 100%; min-height: 0; padding: 0.15rem; border: 3px solid transparent; border-radius: var(--radius); }
+.sea .pick:hover { background: var(--muted); }
+.sea .pick[aria-pressed="true"] { border-color: var(--foreground); background: var(--accent); --place: var(--accent); }
+.offer-open { display: grid; gap: 0.75rem; padding-top: 1rem; border-top: 2px dashed var(--border); }
+.offer-open li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+.offer-open li + li { margin-top: 0.75rem; }
+.offer-open .pair { --middle: 1rem; }
+.offer-open .pair .sticker { max-width: 4rem; }
+.offer-open .pair figcaption { font-size: 0.9375rem; }
+.offer-open .pair figcaption span { display: none; }
+
+/* ---- What happened, and what stands in the way ---------------------------- */
+
+.sea-missed { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.sea-told {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 3px solid var(--foreground);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow);
+}
+.sea-told:empty { display: none; }
+.sea-told > :is(div, p) { flex: 1 1 18rem; }
+
+/* ---- The example ----------------------------------------------------------- */
+
+.lesson { display: grid; gap: 1rem; }
+.lesson-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.lesson-row { display: grid; gap: 1rem; }
+.lesson-album { display: grid; align-content: start; gap: 0.5rem; }
+.lesson-board { display: grid; align-content: center; justify-items: center; gap: 0.9rem; text-align: center; }
+.lesson-board .pair { --middle: 1.6rem; width: 100%; max-width: 15rem; --place: var(--secondary); }
+.lesson-board .pair .sticker { max-width: 5rem; }
+.lesson-said { max-width: 24rem; min-height: 6em; }
+.book[data-size="small"] { grid-template-columns: 1fr 1fr; }
+.book[data-size="small"] .book-page { gap: 0.25rem; padding: 0.5rem; }
+.book[data-size="small"] .place-count { top: -0.35rem; right: -0.35rem; min-width: 0; padding: 0 0.3rem; font-size: 0.8125rem; }
+.book[data-size="small"] .book-page + .book-page { border-top: 0; border-left: 3px solid var(--foreground); }
+.place[data-marked="true"] { background: var(--accent); --place: var(--accent); outline: 3px solid var(--foreground); }
+.lesson[data-scene="missing"] .place[data-marked="true"] { background: none; --place: var(--card); outline: 3px dashed var(--destructive); }
+
+.sea-guide .st-guide-values { padding-left: 0; }
+
+/* ---- Sand ------------------------------------------------------------------ */
+
+.sand { margin-top: auto; color: var(--accent-foreground); }
+.sand-edge { display: block; width: 100%; height: 2.25rem; margin-bottom: -1px; fill: color-mix(in oklab, var(--accent), var(--card) 45%); }
+.sand-words { padding: 0.75rem max(clamp(1rem, 3vw, 2.5rem), 50vw - 41rem + clamp(1rem, 3vw, 2.5rem)) 2.5rem; background: color-mix(in oklab, var(--accent), var(--card) 45%); color: var(--foreground); }
+.sand-words ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.9rem 2.25rem; margin-top: 0.75rem; }
+
+@media (min-width: 64rem) {
+  .sea-top { grid-template-columns: minmax(0, 1fr) 23.5rem; }
+  .sea-below[data-offer="true"] { grid-template-columns: minmax(0, 1fr) 23.5rem; }
+  .lesson-row { grid-template-columns: minmax(0, 1fr) 19rem minmax(0, 1fr); gap: 1.75rem; }
+  .lesson-board .pair { --middle: 2.6rem; max-width: 19rem; }
+  .lesson-board .pair .sticker { max-width: 7rem; }
+  .sea-guide .st-guide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: auto 1fr; column-gap: 2.5rem; }
+  .sea-guide .st-guide-values { grid-area: 1 / 2 / span 2 / auto; }
+  .book[data-size="small"] .book-page { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.75rem; }
+}
+
+/* ---- Movement: only for people who want it. The words and the marks tell the same without it. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .place-sticker { animation: stick-on 0.45s ease-out backwards; }
+  .lesson[data-scene="offered"] .place-sticker { animation: none; }
+  .lesson[data-scene="swapped"] .place[data-marked="true"] .place-sticker { z-index: 2; animation: cross-over 0.8s cubic-bezier(0.3, 0.9, 0.4, 1) backwards; }
+  /* Albums that stand above each other hand over down and up; side by side, right and left. */
+  .lesson-album[data-side="left"] { --cross-y: 9rem; }
+  .lesson-album[data-side="right"] { --cross-y: -9rem; }
+  .lesson[data-scene="missing"] .pair figure:first-child .sticker { animation: held-back 0.9s ease-in-out; }
+  .lesson[data-scene="missing"] .place[data-marked="true"] { animation: ask 0.9s ease-in-out; }
+}
+
+@media (min-width: 64rem) {
+  .lesson-album[data-side="left"] { --cross-x: 14rem; --cross-y: 0; }
+  .lesson-album[data-side="right"] { --cross-x: -14rem; --cross-y: 0; }
+}
+
+@keyframes stick-on { from { opacity: 0; transform: scale(1.35) rotate(-8deg); } }
+@keyframes cross-over { from { transform: translate(var(--cross-x, 0), var(--cross-y, 0)) scale(1.5) rotate(-10deg); } }
+@keyframes held-back { 30%, 45% { transform: translateX(1.4rem) rotate(6deg); } }
+@keyframes ask { 25%, 65% { transform: rotate(-4deg); } 45%, 85% { transform: rotate(4deg); } }
